@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f7f2" />
+  <title>SkillSwap — Learn something. Teach something.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SkillSwap home"><span class="brand-mark">↗</span><span>skill<span class="brand-accent">swap</span></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#explore">Explore</a>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#teach">Teach a skill</a>
+    </nav>
+    <div class="header-right"><button class="location-pill" id="locationButton"><span class="green-dot"></span><span>Near you</span><span class="chevron">⌄</span></button><button class="credit-pill" aria-label="Your balance: 5 credits"><span class="coin">✦</span><span><b id="creditCount">10</b> credits</span></button><button class="avatar" title="Your profile">A</button></div>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="sparkle">✳</span> YOUR NEIGHBOURHOOD, YOUR CLASSROOM</div><h1>Everyone knows<br>something <em>worth sharing.</em></h1><p>Trade what you know for what you want to learn. No money, just good people and useful skills.</p><div class="hero-actions"><a href="#explore" class="button button-dark">Find your next skill <span>↗</span></a><a href="#how-it-works" class="text-link">See how it works <span>↓</span></a></div><div class="social-proof"><div class="avatar-stack"><span class="face face-1">R</span><span class="face face-2">M</span><span class="face face-3">J</span><span class="face face-4">K</span></div><span><b>2,400+</b> skills shared this week</span><span class="proof-stars">★★★★★</span></div></div>
+      <div class="hero-art" aria-label="A community exchanging skills illustration"><div class="sun-shape"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-card card-top"><span class="art-icon peach">✎</span><span><b>Guitar basics</b><small>with Maya · 2 credits</small></span><span class="card-arrow">↗</span></div><div class="art-card card-bottom"><span class="art-icon lime">◉</span><span><b>Logo design</b><small>with Arjun · 3 credits</small></span><span class="card-arrow">↗</span></div><div class="center-illustration"><div class="person person-left"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div></div><div class="person person-right"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div></div><div class="exchange">↔</div><div class="plant plant-a">✦</div><div class="plant plant-b">✿</div></div><div class="art-note"><span>✦</span> Good things happen when we share.</div></div>
+    </section>
+
+    <section class="stats-strip"><div><strong>2.4k</strong><span>skills exchanged</span></div><i></i><div><strong>860+</strong><span>local learners</span></div><i></i><div><strong>4.9 <span class="tiny-star">★</span></strong><span>community rating</span></div><i></i><div class="stats-note">Better together, one skill at a time <span>↗</span></div></section>
+
+    <section class="marketplace section-wrap" id="explore">
+      <div class="section-heading"><div><div class="eyebrow">THE COMMUNITY BOARD</div><h2>Find your next <em>“I can do that.”</em></h2><p>Real people. Real skills. A good place to start.</p></div><a class="browse-link" href="#skill-grid">Browse all skills <span>↗</span></a></div>
+      <div class="search-row"><label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Try “guitar”, “baking”, “Excel”…" aria-label="Search skills or mentors"><kbd>⌘ K</kbd></label><button class="filter-button" id="filterButton"><span>☷</span> Filters <b id="filterCount" class="filter-count hidden">1</b></button><div class="sort-wrap"><span>Sort by</span><select id="sortSelect" aria-label="Sort results"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="credits-low">Fewest credits</option></select></div></div>
+      <div class="category-row" id="categories"><button class="category active" data-category="All skills"><span>✳</span> All skills <b>24</b></button><button class="category" data-category="Creative"><span>◈</span> Creative</button><button class="category" data-category="Tech"><span>⌘</span> Tech</button><button class="category" data-category="Lifestyle"><span>❋</span> Lifestyle</button><button class="category" data-category="Wellness"><span>☼</span> Wellness</button><button class="category" data-category="Business"><span>↗</span> Business</button><button class="category" data-category="Languages"><span>文</span> Languages</button></div>
+      <div class="result-line"><span id="resultsLabel">Showing <b>12</b> skills near you</span><button id="onlineToggle" class="online-toggle"><span></span> Available this week</button></div>
+      <div class="skill-grid" id="skill-grid"></div>
+      <div id="emptyState" class="empty-state hidden"><span>⌕</span><h3>No skills found</h3><p>Try a different search or category.</p><button class="button button-outline" id="clearFilters">Clear filters</button></div>
+      <div class="load-more-wrap"><button id="loadMore" class="button button-outline">Show more skills <span>↓</span></button><span class="load-caption">12 of 24 skills</span></div>
+    </section>
+
+    <section class="how-section" id="how-it-works"><div class="section-wrap how-inner"><div class="how-copy"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Learn more.<br><em>Give a little back.</em></h2><p>SkillSwap runs on a simple idea: your time and knowledge are worth something. Pass it on, and your community gets stronger.</p><a href="#teach" class="button button-dark">Start swapping <span>↗</span></a></div><div class="steps"><article class="step"><span class="step-no">01</span><div class="step-icon step-icon-yellow">⌕</div><div><h3>Find your person</h3><p>Browse local offers or search for the skill you have been wanting to learn.</p></div></article><article class="step"><span class="step-no">02</span><div class="step-icon step-icon-pink">✦</div><div><h3>Book a skill session</h3><p>Pick a time that works. Your credits are held safely until the session is done.</p></div></article><article class="step"><span class="step-no">03</span><div class="step-icon step-icon-green">↔</div><div><h3>Share what you know</h3><p>Teach a skill, earn credits, and spend them on something new to you.</p></div></article><article class="step"><span class="step-no">04</span><div class="step-icon step-icon-blue">★</div><div><h3>Leave a little love</h3><p>Rate your session and help great teachers get discovered.</p></div></article></div></div></section>
+
+    <section class="teach-banner section-wrap" id="teach"><div class="teach-graphic"><span class="teach-spark">✦</span><div class="teach-orbit"></div><div class="teach-circles"><span>✎</span><span>⌘</span><span>♫</span></div></div><div class="teach-copy"><div class="eyebrow">YOU HAVE SOMETHING TO SHARE</div><h2>Your skill could be<br>someone’s <em>next big thing.</em></h2><p>Turn what you know into someone else’s new favourite skill. Every new member starts with 10 credits to get their first swap going.</p><a href="#skill-grid" class="button button-dark">Offer a skill <span>↗</span></a></div><div class="teach-side-note">Good at something?<br><b>There’s a swap for that.</b> ↗</div></section>
+
+    <section class="quote-section"><div class="quote-mark">“</div><blockquote>I came to learn a few chords. I left with a new friend, a new skill, and plans to teach her how to make sourdough.</blockquote><div class="quote-by"><span class="quote-avatar">N</span><span><b>Nina P.</b><small>Swapped guitar for baking · 2 weeks ago</small></span><span class="quote-stars">★★★★★</span></div></section>
+  </main>
+  <footer class="footer"><div class="footer-top"><a class="brand" href="#top"><span class="brand-mark">↗</span><span>skill<span class="brand-accent">swap</span></span></a><p>A little knowledge goes a long way.</p><div class="footer-links"><a href="#explore">Explore skills</a><a href="#how-it-works">How it works</a><a href="#teach">Teach a skill</a></div></div><div class="footer-bottom"><span>© 2025 SkillSwap Community</span><span>Made for curious people, everywhere.</span><span class="enrollment">Enrollment no. <b>2601040060</b></span></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="bookingDialog" class="booking-dialog"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
